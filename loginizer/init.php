@@ -5,7 +5,7 @@ if(!function_exists('add_action')){
 	exit;
 }
 
-define('LOGINIZER_VERSION', '2.1.4');
+define('LOGINIZER_VERSION', '2.1.5');
 define('LOGINIZER_DIR', dirname(LOGINIZER_FILE));
 define('LOGINIZER_URL', plugins_url('', LOGINIZER_FILE));
 define('LOGINIZER_PRO_URL', 'https://loginizer.com/features#compare');
@@ -281,12 +281,8 @@ function loginizer_load_plugin(){
 		$loginizer['custom_notify_email'] = 1;
 	}
 	
-	// Login Success Email Notification.
-	$loginizer['login_mail'] = get_option('loginizer_login_mail', []);
+	// Login Success Email Notification and error messages are read at init.
 	add_action('init', 'loginizer_load_translation_vars', 0);
-
-	$loginizer['login_mail_subject'] = empty($loginizer['login_mail']['subject']) ? '' : $loginizer['login_mail']['subject'];
-	$loginizer['login_mail_body'] = empty($loginizer['login_mail']['body']) ? '' : $loginizer['login_mail']['body'];
 
 	// Load the blacklist and whitelist
 	$loginizer['blacklist'] = get_option('loginizer_blacklist', []);
@@ -1022,6 +1018,11 @@ function loginizer_reset_retries(){
 
 function loginizer_load_translation_vars(){
 	global $loginizer;
+	
+	// Read at init, not plugins_loaded, so WPML can translate the subject and body.
+	$loginizer['login_mail'] = get_option('loginizer_login_mail', []);
+	$loginizer['login_mail_subject'] = empty($loginizer['login_mail']['subject']) ? '' : $loginizer['login_mail']['subject'];
+	$loginizer['login_mail_body'] = empty($loginizer['login_mail']['body']) ? '' : $loginizer['login_mail']['body'];
 	
 	$loginizer['login_mail_default_sub'] = __('Login Successful at $sitename', 'loginizer');
 	$loginizer['login_mail_default_msg'] = __('Hello $user_login,

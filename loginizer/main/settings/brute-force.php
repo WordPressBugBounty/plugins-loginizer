@@ -596,7 +596,7 @@ function loginizer_page_brute_force(){
 				<th scope="row" valign="top" style="background:#EFEFEF;" width="20"><input type="checkbox" id="lz_check_all_logs" onchange="lz_multiple_check()" style="margin-left:-1px;"/></th>
 				<th scope="row" valign="top" style="background:#EFEFEF;"><?php echo __('IP','loginizer'); ?></th>
 				<th scope="row" valign="top" style="background:#EFEFEF;"><?php echo __('Attempted Username','loginizer'); ?></th>
-				<th scope="row" valign="top" style="background:#EFEFEF;"><?php echo __('Last Failed Attempt  (DD/MM/YYYY)','loginizer'); ?></th>
+				<th scope="row" valign="top" style="background:#EFEFEF;"><?php echo __('Last Failed Attempt','loginizer'); ?></th>
 				<th scope="row" valign="top" style="background:#EFEFEF;"><?php echo __('Failed Attempts Count','loginizer'); ?></th>
 				<th scope="row" valign="top" style="background:#EFEFEF;"><?php echo __('Lockouts Count','loginizer'); ?></th>
 				<th scope="row" valign="top" style="background:#EFEFEF;" width="150"><?php echo __('URL Attacked','loginizer'); ?></th>
@@ -625,7 +625,7 @@ function loginizer_page_brute_force(){
 							'.esc_html($iv['username']).'
 						</td>
 						<td>
-							'.date('d/M/Y H:i:s P', $iv['time']).'
+							'.wp_date(get_option( 'date_format',  'd/M/Y' ).' '. get_option( 'time_format', 'H:i:s P' ), $iv['time']).'
 						</td>
 						<td>
 							'.esc_html($iv['count']).'

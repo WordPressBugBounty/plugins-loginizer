@@ -1,0 +1,16 @@
+<wpml-config>
+	<admin-texts>
+		<key name="loginizer_msg">
+			<key name="inv_userpass"/>
+			<key name="ip_blacklisted"/>
+			<key name="attempts_left"/>
+			<key name="lockout_err"/>
+			<key name="minutes_err"/>
+			<key name="hours_err"/>
+		</key>
+		<key name="loginizer_login_mail">
+			<key name="subject"/>
+			<key name="body"/>
+		</key>
+	</admin-texts>
+</wpml-config>

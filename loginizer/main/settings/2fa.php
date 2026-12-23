@@ -36,6 +36,11 @@ function loginizer_page_2fa(){
 		$option['2fa_app'] = (int) lz_optpost('2fa_app');
 		$option['2fa_email'] = (int) lz_optpost('2fa_email');
 		$option['question'] = (int) lz_optpost('question');
+		if(function_exists('loginizer_is_passkey_2fa_enabled') && loginizer_is_passkey_2fa_enabled()){
+			$option['2fa_passkey'] = (int) lz_optpost('2fa_passkey');
+		}else{
+			$option['2fa_passkey'] = !empty($loginizer['2fa_passkey']) ? (int) $loginizer['2fa_passkey'] : 0;
+		}
 		$option['2fa_email_force'] = (int) lz_optpost('2fa_email_force');
 		
 		$option['2fa_enforce'] = !empty($_POST['lz_2fa_enforce']) ? map_deep(wp_unslash($_POST['lz_2fa_enforce']), 'sanitize_text_field') : [];
@@ -66,7 +71,7 @@ function loginizer_page_2fa(){
 		$GLOBALS['lz_saved'] = true;
 		
 		// update the rewrite rules for WooCommerce to make security settings page accessible from woo commerce client area
-		if((!empty($option['2fa_app']) || !empty($option['2fa_email']) || !empty($option['question']) || !empty($option['2fa_email_force'])) && class_exists('WooCommerce')){
+		if((!empty($option['2fa_app']) || !empty($option['2fa_email']) || !empty($option['question']) || !empty($option['2fa_passkey']) || !empty($option['2fa_email_force'])) && class_exists('WooCommerce')){
 			loginizer_woocommerce_rewrite_rule();
 		}
 		
@@ -361,6 +366,17 @@ input[type="text"], textarea, select {
 					<input type="checkbox" value="1" name="question" <?php echo lz_POSTchecked('question', (empty($loginizer['question']) ? false : true), 'save_lz'); ?> />
 				</td>
 			</tr>
+			<?php if(function_exists('loginizer_is_passkey_2fa_enabled') && loginizer_is_passkey_2fa_enabled()){ ?>
+			<tr>
+				<td scope="row" valign="top">
+					<label><?php echo __('Passkey / Security Key (WebAuthn)', 'loginizer'); ?></label><br>
+					<span class="exp"><?php echo __('After entering the correct login credentials, the user will be asked to authenticate using their registered Security Key or biometric Passkey.', 'loginizer'); ?></span>
+				</td>
+				<td>
+					<input type="checkbox" value="1" name="2fa_passkey" <?php echo lz_POSTchecked('2fa_passkey', (empty($loginizer['2fa_passkey']) ? false : true), 'save_lz'); ?> />
+				</td>
+			</tr>
+			<?php } ?>
 		</table><br />
 		
 		<table class="form-table">

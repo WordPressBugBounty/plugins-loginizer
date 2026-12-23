@@ -2,9 +2,9 @@
 Contributors: softaculous, loginizer, pagelayer
 Tags: security, access, admin, Loginizer, login, logs, ban ip, failed login, ip, whitelist ip, blacklist ip, failed attempts, lockouts, hack, authentication, login, security, rename login url, rename login, rename wp-admin, secure wp-admin, rename admin url, secure admin, brute force protection
 Requires at least: 3.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.5
-Stable tag: 2.1.4
+Stable tag: 2.1.5
 License: LGPLv2.1
 License URI: http://www.gnu.org/licenses/lgpl-2.1.html
 
@@ -88,8 +88,18 @@ That's it. You're done!
 
 == Changelog ==
 
+= 2.1.5 =
+* [Improvement Pro] Passkeys now support Two-Factor Authentication (2FA) as a second verification step after entering your password.
+* [Improvement] Added WPML support for custom error messages and the login notification email.
+* [Improvement] Now the Brueforce Log's, last failed attempt date honours WordPress's time settings.
+* [Bug-Fix Pro] 2FA: When App-based 2FA was selected without being enabled, login did not fall back to Email OTP even when Force OTP via Email was enabled, that has been fixed.
+* [Bug-Fix Pro] The 2FA QR code did not update after resetting the secret key, that has been fixed.
+* [Bug-Fix Pro] Saving Social Login provider settings could log PHP warnings, that has been fixed.
+* [Bug-Fix Pro] Social Login could cause a fatal error in some cases, that has been fixed.
+* [Task] Tested up to: WordPress 7.2
+
 = 2.1.4 =
-* [Important-Fix] Brute force lockout could be bypassed with special characters in the request URL, that has been fixed. [Reported by Nathan Cross (CyberBadger)]
+* [Security] Brute force lockout could be bypassed with special characters in the request URL, that has been fixed. [Reported by Nathan Cross (CyberBadger)]
 * [Improvement] Failed Social Login requests could fill the database with temporary error entries, Social Login now only runs when a provider is enabled and the IP is not locked out.
 * [Improvement] The username in the lockout notification email is now sanitized the same way as in the CSV export.
 * [Improvement] Hardened Social Login session storage so data returned by a provider can never be turned into PHP objects, and Social Login requests no longer follow redirects from HTTPS to HTTP. [Reported by Nathan Cross (CyberBadger)]
